@@ -1,0 +1,6 @@
+page,n_returned,n_new,n_duplicate,cumulative_unique,seconds,status,error
+1,200,200,0,200,0.31,ok,
+2,200,200,0,400,0.26,ok,
+3,200,200,0,600,0.34,ok,
+4,200,200,0,800,0.28,ok,
+5,200,200,0,1000,0.25,ok,

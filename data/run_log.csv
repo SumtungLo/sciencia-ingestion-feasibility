@@ -1,0 +1,13 @@
+run_timestamp,app_id,category,n_reviews,seconds_elapsed,status,error
+2026-09-20T22:11:43.888471+00:00,com.spotify.music,music,200,0.4,ok,
+2026-09-20T22:11:43.888471+00:00,com.duolingo,education,200,0.71,ok,
+2026-09-20T22:11:43.888471+00:00,com.paypal.android.p2pmobile,finance,200,0.34,ok,
+2026-09-20T22:11:43.888471+00:00,com.ubercab,ride-hailing,200,0.35,ok,
+2026-09-20T22:11:43.888471+00:00,com.king.candycrushsaga,game,200,0.37,ok,
+2026-09-20T22:11:43.888471+00:00,com.simplemobiletools.calculator,tools,200,0.26,ok,
+2026-09-20T22:14:02.639917+00:00,com.spotify.music,music,200,0.19,ok,
+2026-09-20T22:14:02.639917+00:00,com.duolingo,education,200,0.22,ok,
+2026-09-20T22:14:02.639917+00:00,com.paypal.android.p2pmobile,finance,200,0.2,ok,
+2026-09-20T22:14:02.639917+00:00,com.ubercab,ride-hailing,200,0.19,ok,
+2026-09-20T22:14:02.639917+00:00,com.king.candycrushsaga,game,200,0.27,ok,
+2026-09-20T22:14:02.639917+00:00,com.simplemobiletools.calculator,tools,200,0.2,ok,
