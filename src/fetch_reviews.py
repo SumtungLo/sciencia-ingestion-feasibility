@@ -56,6 +56,10 @@ SLEEP_BETWEEN_APPS = 4     # seconds; be polite to an endpoint we do not own
 # analysis, so we drop them rather than storing personal data we don't use.
 PRIVACY_DROP_COLUMNS = ["userName", "userImage"]
 
+# Datetime fields that the library returns as NAIVE LOCAL time -- see to_utc_iso()
+# for why. We convert both to UTC before saving.
+LOCAL_DATETIME_COLUMNS = ["at", "repliedAt"]
+
 # Paths are resolved relative to this file, so the script works from any cwd.
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SAMPLES_DIR = REPO_ROOT / "data" / "samples"
@@ -79,6 +83,28 @@ RUN_LOG_COLUMNS = [
 def utc_now() -> datetime:
     """Current time as a timezone-aware UTC datetime."""
     return datetime.now(timezone.utc)
+
+
+def to_utc_iso(value):
+    """
+    Convert one of the library's datetime values to an ISO 8601 UTC string.
+
+    WHY THIS IS NEEDED: google-play-scraper builds `at` and `repliedAt` with
+    `datetime.fromtimestamp(v)` (see constants/element.py:185). That call takes
+    NO timezone argument, so Python interprets the Unix timestamp in the *local*
+    timezone of whatever machine runs the scrape and returns a naive datetime.
+
+    Stored as-is, the CSV would mix two clocks: `at` in local time and our own
+    `fetched_at` in UTC. On this machine (EDT, UTC-4) that made review
+    timestamps look 4 hours older than they are. It would also make sample files
+    incomparable across machines, or across a daylight-saving change.
+
+    Calling .astimezone() on a naive datetime interprets it as local time, so
+    this reattaches the local zone and converts to UTC.
+    """
+    if value is None or not isinstance(value, datetime):
+        return value
+    return value.astimezone(timezone.utc).isoformat()
 
 
 def timestamp_slug(dt: datetime) -> str:
@@ -160,6 +186,10 @@ def main() -> None:
                 record["app_id"] = app_id
                 record["category"] = category
                 record["fetched_at"] = fetched_at
+                # Normalise the library's naive local-time datetimes to UTC, so
+                # every timestamp in the saved CSV is on the same clock.
+                for column in LOCAL_DATETIME_COLUMNS:
+                    record[column] = to_utc_iso(record.get(column))
 
             all_records.extend(records)
 
